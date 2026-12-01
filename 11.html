@@ -241,7 +241,7 @@
         </table>
 
         <div class="warning">
-            <strong>踩坑实录：</strong> 我最初在GroupChat中使用<code>auto</code>模式时，遇到了一个诡异的问题——Manager Agent几乎"包揽"了所有发言机会，每次都是"Manager: 大家觉得呢？"而其他Agent很少被选中发言。后来发现是因为Manager的System Message设置了"负责协调"，LLM认为"协调=不断询问大家的意见"。修复方案是所有非Manager Agent的System Message末尾加上一句"你是主动贡献者，不需要等别人询问才发言"。这个小改动让团队讨论的质量大幅提升。结论：<strong>Agent的System Message直接影响它在群聊中的"发言意愿"——你有意无意地调教了它的性格</strong>。
+            <strong>典型失效模式（教学示意）：</strong> GroupChat 使用 <code>auto</code> 模式时，很容易出现发言机会集中——Manager Agent 几乎"包揽"了所有发言，每次都是"Manager: 大家觉得呢？"而其他 Agent 很少被选中。一个常见原因是 Manager 的 System Message 设了"负责协调"，而 LLM 把"协调"理解为"不断询问大家的意见"。可尝试的修法：在所有非 Manager Agent 的 System Message 末尾加上一句"你是主动贡献者，不需要等别人询问才发言"。结论：<strong>Agent的System Message直接影响它在群聊中的"发言意愿"——你有意无意地调教了它的性格</strong>。
         </div>
 
         <h2>11.3 Magentic-One：微软的多智能体架构</h2>
