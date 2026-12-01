@@ -310,7 +310,7 @@
         </table>
 
         <div class="warning">
-            <strong>踩坑实录：</strong> 我们在实际集成A2A时遇到过一个典型问题——调用方没有正确处理<code>AUTH_REQUIRED</code>状态。我们的Agent尝试访问Salesforce数据时返回了<code>AUTH_REQUIRED</code>，但调用方的客户端直接把所有非<code>COMPLETED</code>状态统一当作"失败"处理，导致大量任务被误标记为<code>FAILED</code>。修复很简单：在客户端状态处理逻辑中增加对暂停状态的识别和恢复机制。但这件事说明了一个真相——<strong>A2A协议本身再完善，客户端实现不好也是白搭</strong>。
+            <strong>典型失效模式（教学示意）：</strong> 设想一个 A2A 集成里，调用方没有正确处理 <code>AUTH_REQUIRED</code> 状态：被调 Agent 返回了 <code>AUTH_REQUIRED</code>，但调用方客户端把所有非 <code>COMPLETED</code> 状态统一当作"失败"处理，于是本来只需补授权的任务被大量误标为 <code>FAILED</code>。修法很简单：在客户端状态处理逻辑中增加对暂停状态的识别和恢复机制。但这件事说明了一个真相——<strong>A2A协议本身再完善，客户端实现不好也是白搭</strong>。
         </div>
 
         <h2>15.4 长时运行任务与异步协作</h2>
