@@ -176,7 +176,7 @@ from langgraph.graph import StateGraph
         </figure>
 
         <div class="highlight">
-            <strong>关键指标：</strong> 在MAS中，有一个指标比"总Token数"更有意义——<strong>有效Token比</strong>（Effective Token Ratio），即每个Agent输出中真正被下游使用的Token占比。如果你发现某个Agent产出了3000 Token，但下游只用到了其中200 Token，那这个Agent的Prompt设计可能过度冗余了。我们团队的目标是将有效Token比维持在60%以上。
+            <strong>关键指标：</strong> 在MAS中，有一个指标比"总Token数"更有意义——<strong>有效Token比</strong>（Effective Token Ratio），即每个Agent输出中真正被下游使用的Token占比。如果你发现某个Agent产出了3000 Token，但下游只用到了其中200 Token，那这个Agent的Prompt设计可能过度冗余了。一个常见的工程目标是把这个比值维持在高位（例如 60% 以上），具体阀值需要根据任务实测确定。
         </div>
 
         <h2>25.2 共享前缀缓存</h2>
@@ -410,7 +410,7 @@ BENCHMARK_CASES = [
 即仅约41%。
 </code></pre>
 
-        <p>在更复杂的MAS中（比如有路由节点、有重试逻辑），每个节点都可能引入新的失败路径。我们在一个7-Agent系统中实测发现：即使每个Agent的独立准确率都在85%以上，端到端通过率仅为38%。</p>
+        <p>在更复杂的MAS中（比如有路由节点、有重试逻辑），每个节点都可能引入新的失败路径。这里做一个纯算术推演（教学示意，非实测）：假设 7 个节点串行执行，每个节点独立成功率 85%，则端到端通过率为 0.85⁷ ≈ 0.32；如果给每个节点加一次重试（单节点成功率变为 1−0.15² ≈ 0.9775），端到端约为 0.9775⁷ ≈ 0.85。这说明端到端可靠性对链路长度敏感，缩短链路与增加重试都能提升它。
 
         <div class="highlight">
             <strong>破局之道：</strong> 38%陷阱的破解方法不是"让每个Agent做到100%准确"（这不现实），而是<strong>在系统层面增加容错机制</strong>：
