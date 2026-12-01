@@ -541,7 +541,7 @@ class SERASystem:
 
         <div class="warning">
             <strong>踩坑1：Engineer Agent的"死循环debug"</strong><br>
-            初期我们的Engineer Agent在代码出错时会无限尝试修复。有一次它陷入了"报错→修改→再报错→再修改"的死循环，耗时45分钟，消耗了超过20万token。教训是：<strong>必须为debug设置最大尝试次数（我们设为3次）</strong>，超过后记录错误并交给Architect重新设计方案，而不是继续硬修代码。
+            设想 Engineer Agent 在代码出错时不断重试修复（教学示意）：它很容易陷入"报错→修改→再报错→再修改"的死循环，每轮都重新带上整段历史，Token 消耗会随轮数快速膨胀。教训是：<strong>必须为debug设置最大尝试次数</strong>（例如 3 次），超过后记录错误并交给Architect重新设计方案，而不是继续硬修代码。
         </div>
 
         <div class="warning">
