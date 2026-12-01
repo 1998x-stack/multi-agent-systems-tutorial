@@ -270,7 +270,7 @@
         <p>Checkpoint的工程意义怎么强调都不过分。它让Agent工作流获得了<strong>数据库级别的事务保证</strong>：每个节点要么全部执行完毕（State持久化），要么没有执行（State回滚到上一个Checkpoint）。这意味着你不再需要为Agent编写复杂的错误恢复逻辑——Checkpoint+重启就是最简单的恢复策略。</p>
 
         <div class="highlight">
-            <strong>实战价值：</strong> 2025年我参与的一个金融风控Agent项目中，Agent需要处理数百个交易数据的综合分析，整个过程约15分钟。在没有Checkpoint时，一次网络抖动就让Agent从头开始——极其崩溃。引入LangGraph Checkpoint后，我们设置了每走完一个节点就自动保存。任何中断后，Agent直接从最后一个完成的节点恢复，用户几乎感知不到。
+            <strong>实战价值（教学示意）：</strong> 设想一个金融风控 Agent，需要综合分析数百条交易数据，全程约 15 分钟。没有 Checkpoint 时，一次网络抖动就会让 Agent 从头开始。引入 LangGraph Checkpoint、设置每走完一个节点就自动保存后，任何中断都只从最后一个完成的节点恢复，用户几乎感知不到。这里的 15 分钟与节点数只是说明量级的假设值，不是实测结果。
         </div>
 
         <h2>9.4 时间旅行调试：LangGraph的杀手级功能</h2>
@@ -350,7 +350,7 @@
         <p>这个模式在企业级应用中极为重要。很多公司不敢让Agent完全自主运行，不是因为技术不行，而是因为<strong>合规和风控</strong>的要求——关键决策必须有人参与。LangGraph的Human-in-the-Loop不是一个"附加特性"，而是Agent进入生产环境的<strong>必要条件</strong>。</p>
 
         <div class="warning">
-            <strong>踩坑实录：</strong> 我们在一个生产Agent项目中，起初没有使用interrupt机制，而是用"Agent主动询问用户确认"的方式（通过LLM生成确认文本）来实现人工审批。结果发现Agent经常忘记询问确认，或者在用户回复"不确认"时仍然执行了操作。还有一次，Agent自作主张地将"请在执行前让我确认"理解为"用户已确认"。改用LangGraph的interrupt_after后，审批的逻辑从"Agent的文本生成"变成了"图执行器的强制暂停"——无论Agent怎么想，图都会停在审批节点，等待外部信号。这个场景完美体现了<strong>确定性编排</strong>的价值：重要的事情不应该交给LLM的"自觉性"，而应该交给图结构的刚性约束。
+            <strong>典型失效模式（教学示意）：</strong> 设想我们在一个 Agent 里不用 interrupt 机制，而是用"Agent 主动询问用户确认"（由 LLM 生成确认文本）来实现人工审批。推演下去会发现两类坑：Agent 可能根本没发出询问就执行了，或者在用户回复"不确认"后仍然执行。更常见的是语义偷换——模型把"请在执行前让我确认"这类指令当成"用户已确认"。改用 LangGraph 的 interrupt_after 后，审批逻辑从"Agent 的文本生成"变成了"图执行器的强制暂停"：无论 Agent 怎么想，图都会停在审批节点等待外部信号。这正是<strong>确定性编排</strong>的价值：重要的事情不应该交给 LLM 的"自觉性"，而应该交给图结构的刚性约束。
         </div>
 
         <h2>9.6 最小LangGraph Agent：完整代码示例</h2>
