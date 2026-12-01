@@ -380,12 +380,12 @@ def run_hierarchical(topic: str):
         </table>
 
         <div class="warning">
-            <strong>踩坑实录：</strong> 层级管理模式下，Manager Agent有时会过度"微管理"——我见过一次执行中Manager让Researcher返工了5次，因为Manager总觉得"信息还不够全面"。最终Token消耗飙升了3倍，但输出质量和第一次版本几乎没有区别。我们的经验是：对于Pipeline明确的场景（如本节的研报生成），顺序执行已经足够好；层级管理更适合开放式探索任务。如果你的Token预算有限，先试顺序执行；如果追求极致质量且不差钱，再试层级管理。
+            <strong>典型失效模式（教学示意）：</strong> 层级管理模式下，Manager Agent 容易过度"微管理"：设想 Manager 总觉得"信息还不够全面"，于是让 Researcher 反复返工、多跑几轮，而输出质量与第一版几乎没区别——Token 消耗却成倍上升。经验法则是：对于 Pipeline 明确的场景（如本节的研报生成），顺序执行已经足够好；层级管理更适合开放式探索任务。如果你的Token预算有限，先试顺序执行；如果追求极致质量且不差钱，再试层级管理。
         </div>
 
         <h2>24.6 生产监控与踩坑</h2>
 
-        <p>把CrewAI投入生产环境后，你会遇到几个躲不开的坑。这里分享我们团队实战中积累的应对方案：</p>
+        <p>把CrewAI投入生产环境后，你会遇到几个躲不开的坑。下面按类型梳理常见失效模式与应对方案：</p>
 
         <h3>24.6.1 速率限制（Rate Limit）</h3>
         <p>CrewAI的Agent并行执行时，会在短时间内发出大量LLM API调用。如果你用的是OpenAI的免费层或低Tier账号，429错误是家常便饭。</p>
@@ -611,7 +611,7 @@ if __name__ == "__main__":
     print(f"已保存至: {output_file}")</code></pre>
 
         <div class="highlight">
-            <strong>CrewAI vs LangGraph 选型建议：</strong> 如果你发现自己在LangGraph中写了大量"把输出从节点A传到节点B"的胶水代码，说明你可能更需要CrewAI。反过来，如果你的业务逻辑涉及复杂的条件分支、循环、回退和状态修正（比如客服分流系统），LangGraph更合适。在实际项目中，两者并不互斥——我们团队的一个生产系统用LangGraph做顶层路由编排，每个路由分支内部用CrewAI做子任务协作。混合架构往往是最优解。
+            <strong>CrewAI vs LangGraph 选型建议：</strong> 如果你发现自己在LangGraph中写了大量"把输出从节点A传到节点B"的胶水代码，说明你可能更需要CrewAI。反过来，如果你的业务逻辑涉及复杂的条件分支、循环、回退和状态修正（比如客服分流系统），LangGraph更合适。在实际项目中，两者并不互斥——一种常见的混合形态是用 LangGraph 做顶层路由编排，每个路由分支内部用 CrewAI 做子任务协作。混合架构往往是最优解。
         </div>
 
         <h2>24.8 下一步</h2>
